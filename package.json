@@ -1,0 +1,86 @@
+{
+  "name": "@tosundebug/import-preflight",
+  "version": "0.1.0",
+  "description": "Explicit CSV preflight: exact decimals, declared date formats, complete duplicate groups and private diagnostics.",
+  "type": "module",
+  "license": "MIT",
+  "author": "TosunDebug",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./browser": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "import-preflight": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TosunDebug/import-preflight.git"
+  },
+  "homepage": "https://github.com/TosunDebug/import-preflight#readme",
+  "bugs": {
+    "url": "https://github.com/TosunDebug/import-preflight/issues"
+  },
+  "keywords": [
+    "csv",
+    "validation",
+    "preflight",
+    "locale",
+    "decimal",
+    "duplicates"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src tests scripts",
+    "test": "node --test --test-reporter=tap --test-concurrency=1 tests/core.test.mjs tests/duplicates.test.mjs tests/boundaries.test.mjs tests/cli.test.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:package": "node scripts/package-smoke.mjs",
+    "check": "npm run typecheck && npm run lint && npm run build && npm test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "csv-stringify": "6.9.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "22.19.17",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
+  }
+}

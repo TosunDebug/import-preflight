@@ -1,0 +1,37 @@
+export const messages: Record<string, string> = {
+  EMPTY_INPUT: "Provide a CSV header and at least one data record.",
+  NO_DATA_ROWS: "The CSV contains a header but no data records.",
+  INVALID_INPUT: "Input must be a string or a UTF-8 byte array.",
+  INVALID_UTF8: "Input must be valid UTF-8 text.",
+  MALFORMED_CSV: "CSV quoting is malformed; correct the source file.",
+  BYTE_LIMIT: "The input exceeds the configured UTF-8 byte limit.",
+  ROW_LIMIT: "The input exceeds the configured data-row limit.",
+  COLUMN_LIMIT: "The input exceeds the configured column limit.",
+  RECORD_LIMIT: "A CSV record exceeds the configured character limit.",
+  FIELD_LIMIT: "A CSV field exceeds the configured character limit.",
+  ISSUE_LIMIT: "The issue limit was reached; no partial acceptance is returned.",
+  ABORTED: "Validation was cancelled; no partial acceptance is returned.",
+  EMPTY_HEADER: "A CSV header is empty after the configured normalization.",
+  DUPLICATE_HEADER: "CSV headers collide after the configured normalization.",
+  DUPLICATE_MAPPING: "Multiple CSV columns map to the same schema field.",
+  MISSING_COLUMN: "A required schema column is absent.",
+  EXTRA_COLUMN: "A CSV column does not map to the schema.",
+  IGNORED_COLUMN: "An extra CSV column is ignored by explicit policy.",
+  COLUMN_COUNT: "This record has a different field count from the header.",
+  REQUIRED: "A required value is empty.",
+  VALUE_TRIMMED: "Leading or trailing whitespace was trimmed by explicit policy.",
+  INVALID_INTEGER: "Use an ungrouped integer with an optional sign.",
+  INVALID_DECIMAL: "Use the declared decimal and grouping separators.",
+  INVALID_BOOLEAN: "Use exactly true or false.",
+  INVALID_DATE: "Use a valid calendar date in the declared format.",
+  INVALID_ENUM: "The value is not in the declared enum.",
+  BELOW_MIN: "The value is below the configured minimum.",
+  ABOVE_MAX: "The value is above the configured maximum.",
+  TOO_SHORT: "The value is shorter than the configured minimum.",
+  TOO_LONG: "The value is longer than the configured maximum.",
+  DUPLICATE_KEY: "The configured unique key is repeated in these records.",
+};
+
+export function messageFor(code: string): string {
+  return messages[code] ?? "Validation failed.";
+}

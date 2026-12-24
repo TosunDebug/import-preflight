@@ -1,0 +1,28 @@
+{
+  "schema": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "amount",
+      "type": "decimal",
+      "min": "0"
+    },
+    {
+      "name": "day",
+      "type": "date"
+    }
+  ],
+  "delimiter": ";",
+  "numberFormat": {
+    "decimalSeparator": ",",
+    "groupSeparator": "."
+  },
+  "dateFormat": "dmy",
+  "uniqueBy": [
+    [
+      "id"
+    ]
+  ]
+}

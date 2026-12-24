@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0
+
+- Add explicit UTF-8 CSV preflight with schema/header policy and physical source positions.
+- Preserve numeric precision as canonical strings with declared decimal/date formats.
+- Reject complete duplicate groups with explicit comparison normalization.
+- Bound input, record, field, row, column and issue growth; support cooperative cancellation.
+- Add a CLI with metadata-only default output and escaped issue CSV.
+- Provide Node ESM/CommonJS, browser ESM, TypeScript declarations and runnable examples.
+
+CSV only. XLSX, guessing, custom validators, databases and streaming are outside this release. This entry describes versioned source; publication status is established by the actual registry/release.
