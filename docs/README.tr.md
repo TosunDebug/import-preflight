@@ -1,5 +1,23 @@
 # Import Preflight — Türkçe
 
+[![CI](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../LICENSE)
+
+İçe aktarma hiçbir şey yazmadan önce CSV dosyasındaki her hatalı hücreyi ve tekrar eden her anahtarı görün. [Kurulumdan](#kurulum) sonra:
+
+```text
+# invalid.csv (amount "invalid", id 0007 iki kez)
+id;amount;day
+0007;1.234,5600;01/02/2026
+0007;invalid;01/02/2026
+0008;0,01;29/02/2024
+
+$ npx --no-install import-preflight --input node_modules/@tosundebug/import-preflight/examples/invalid.csv --config node_modules/@tosundebug/import-preflight/examples/config.json --format csv
+severity,code,row,line,lineEnd,column,field,relatedRows,message
+error,INVALID_DECIMAL,3,3,3,2,amount,,Use the declared decimal and grouping separators.
+error,DUPLICATE_KEY,2,2,2,1,id,2;3,The configured unique key is repeated in these records.
+error,DUPLICATE_KEY,3,3,3,1,id,,The configured unique key is repeated in these records.
+```
+
 CSV verisini içe aktarma işleyicinize vermeden önce kontrol edin: açık ondalık/tarih biçimleri, hassasiyeti koruyan sayı metinleri, tam duplicate grupları ve kaynak konumları.
 
 [API ve yapılandırma](API.md) · [English](../README.md) · [Sınırlar](NOT_SUPPORTED.md)
@@ -14,9 +32,18 @@ CSV parser dosyayı ayrıştırır; genel doğrulayıcı değerleri kontrol eder
 
 Node.js 22 veya üzeri:
 
+Paket henüz npm registry'de yok. Git ile arşivi etiketli kaynaktan üretip projenize (klonun yanındaki mevcut bir dizin) kurun:
+
 ```sh
-npm install @tosundebug/import-preflight
+git clone --depth 1 --branch v0.1.0 https://github.com/TosunDebug/import-preflight.git
+cd import-preflight
+npm ci --ignore-scripts
+npm pack
+cd ../your-project
+npm install ../import-preflight/tosundebug-import-preflight-0.1.0.tgz
 ```
+
+`npm install github:TosunDebug/import-preflight` kullanmayın: komut başarıyla biter ama derlenmiş `dist/` kurmaz.
 
 Node ESM ve CommonJS desteklenir. Tarayıcı için paketlenmiş ESM giriş noktası `@tosundebug/import-preflight/browser` adresindedir. İki doğrudan runtime bağımlılığı MIT lisanslıdır; gömülü Buffer polyfill içinde MIT ve BSD bildirimleri bulunur. Tam metinler NOTICE dosyasında korunur.
 
