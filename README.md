@@ -1,5 +1,23 @@
 # Import Preflight
 
+[![CI](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+See every bad cell and every duplicated key in a CSV file before your import writes anything. After [installing](#install):
+
+```text
+# invalid.csv (amount "invalid", id 0007 twice)
+id;amount;day
+0007;1.234,5600;01/02/2026
+0007;invalid;01/02/2026
+0008;0,01;29/02/2024
+
+$ npx --no-install import-preflight --input node_modules/@tosundebug/import-preflight/examples/invalid.csv --config node_modules/@tosundebug/import-preflight/examples/config.json --format csv
+severity,code,row,line,lineEnd,column,field,relatedRows,message
+error,INVALID_DECIMAL,3,3,3,2,amount,,Use the declared decimal and grouping separators.
+error,DUPLICATE_KEY,2,2,2,1,id,2;3,The configured unique key is repeated in these records.
+error,DUPLICATE_KEY,3,3,3,1,id,,The configured unique key is repeated in these records.
+```
+
 Check CSV data before your import handler runs: explicit decimal/date formats, exact numeric strings, complete duplicate groups and useful source locations.
 
 [API and configuration](docs/API.md) · [Türkçe](docs/README.tr.md) · [Limits](docs/NOT_SUPPORTED.md)
@@ -14,9 +32,18 @@ It uses [CSV Parse](https://csv.js.org/parse/) and [CSV Stringify](https://csv.j
 
 Node.js 22 or newer:
 
+The package is not on the npm registry yet. With Git, build the archive from the tagged source and install it into your project (an existing directory next to the clone):
+
 ```sh
-npm install @tosundebug/import-preflight
+git clone --depth 1 --branch v0.1.0 https://github.com/TosunDebug/import-preflight.git
+cd import-preflight
+npm ci --ignore-scripts
+npm pack
+cd ../your-project
+npm install ../import-preflight/tosundebug-import-preflight-0.1.0.tgz
 ```
+
+Do not use `npm install github:TosunDebug/import-preflight`: it exits successfully but installs no built `dist/`.
 
 Node ESM and CommonJS are supported. A bundled ESM browser entry is available as `@tosundebug/import-preflight/browser`. The two direct runtime dependencies use MIT; the bundled Buffer polyfill includes MIT and BSD notices, all retained in NOTICE.
 
