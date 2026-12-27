@@ -1,4 +1,4 @@
-# API contract â€” 0.1.0
+# API contract — 0.1.1
 
 The TypeScript declarations shipped in `dist/types` and `dist/types-cjs` describe the public API. Both Node entry points expose the same functions; the `/browser` export bundles their two CSV dependencies. This is an in-memory, bounded API.
 
@@ -57,7 +57,7 @@ Integer/decimal fields may specify canonical decimal string `min`/`max`, compare
 
 Source `row` is the logical CSV record number: header 1, first data record 2. `line` and `lineEnd` are one-based physical lines and include newlines inside quoted fields. `column` is a one-based CSV field ordinal, **not a character offset**. Diagnostics without a reliable position omit it.
 
-Duplicate comparisons use normalized typed values plus the explicit duplicate comparison policy. All members of a repeated key group are rejected, including the first record and a member already rejected for another field. Records with null or invalid key fields do not enter that key's comparison. Missing optional keys are not treated as repeated empty strings. Complete groups appear in `duplicates`. To keep serialized report size linear in group membership, only the first issue in each group carries `relatedRows`; every member still receives its own duplicate error. CSV therefore lists the complete relationship once, on the first member. Complete groups appear in `duplicates`. To keep serialized report size linear in group membership, only the first issue in each group carries `relatedRows`; every member still receives its own duplicate error. CSV therefore lists the complete relationship once, on the first member.
+Duplicate comparisons use normalized typed values plus the explicit duplicate comparison policy. All members of a repeated key group are rejected, including the first record and a member already rejected for another field. Records with null or invalid key fields do not enter that key's comparison. Missing optional keys are not treated as repeated empty strings. Complete groups appear in `duplicates`. To keep serialized report size linear in group membership, only the first issue in each group carries `relatedRows`; every member still receives its own duplicate error. CSV therefore lists the complete relationship once, on the first member.
 
 Rows may contain both accepted and rejected decisions in a complete invalid report. A caller intending an all-or-nothing file import must require `report.complete && report.status === "valid"`. This package performs no import. Structural failure, exceeded budgets or cancellation returns no partial rows/acceptance; zero counts in such a report are not a claim that the source file contained no data.
 

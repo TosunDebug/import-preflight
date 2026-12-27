@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Document npm installation and a runnable quickstart in English and Turkish.
+- Keep source-build instructions and clarify the CLI example.
+- Show the package version in the CLI help heading and `--version` output. CSV validation behavior is unchanged.
+
 ## 0.1.0
 
 - Add explicit UTF-8 CSV preflight with schema/header policy and physical source positions.

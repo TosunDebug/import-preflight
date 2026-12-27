@@ -109,11 +109,13 @@ test("A11 CLI cooperatively returns 130 on its real SIGINT handler", async () =>
   });
 });
 
-test("A11 help and version are usable without file IO", () => {
+test("A11 help and version are usable without file IO", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   const help = spawnSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
   assert.equal(help.status, 0);
   assert.ok(help.stdout.includes("--include-values"));
+  assert.equal(help.stdout.split("\n", 1)[0], `Import Preflight ${manifest.version}`);
   const version = spawnSync(process.execPath, [cli, "--version"], { encoding: "utf8" });
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), "0.1.0");
+  assert.equal(version.stdout.trim(), manifest.version);
 });

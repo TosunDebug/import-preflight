@@ -1,8 +1,8 @@
 # Import Preflight — Türkçe
 
-[![CI](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../LICENSE)
+[![CI](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../LICENSE) [![npm](https://img.shields.io/npm/v/%40tosundebug%2Fimport-preflight)](https://www.npmjs.com/package/@tosundebug/import-preflight)
 
-İçe aktarma hiçbir şey yazmadan önce CSV dosyasındaki her hatalı hücreyi ve tekrar eden her anahtarı görün. [Kurulumdan](#kurulum) sonra:
+İçe aktarmadan önce CSV dosyasındaki hatalı değerleri ve tekrarlanan anahtarları bulun. [Kurulumdan](#kurulum) sonra paketteki örneği çalıştırın.
 
 ```text
 # invalid.csv (amount "invalid", id 0007 iki kez)
@@ -30,23 +30,23 @@ CSV parser dosyayı ayrıştırır; genel doğrulayıcı değerleri kontrol eder
 
 ## Kurulum
 
-Node.js 22 veya üstüyle proje dizininizde çalıştırın. Komut, derlenmiş paketi GitHub’dan indirir. Paket henüz npm kayıt dizininde yok.
+Proje dizininde Node.js 22 veya üstüyle şu komutu çalıştırın.
 
 ```sh
-npm install --save-dev https://github.com/TosunDebug/import-preflight/releases/download/v0.1.0/tosundebug-import-preflight-0.1.0.tgz
+npm install @tosundebug/import-preflight
 ```
 
-SHA-256 `c61e8b3ecd20a11dade52d7d8c9d22bd75b061e9707802a130e2ef0ed9ff99d4`
+CLI’yi yalnız yerel geliştirmede veya CI’da kullanacaksanız `--save-dev` ekleyin. Yayımlanan sürümler için [npm](https://www.npmjs.com/package/@tosundebug/import-preflight), sürüm arşivleri için [GitHub sürümleri](https://github.com/TosunDebug/import-preflight/releases) sayfasına bakın.
 
 ### Kaynaktan derleme seçeneği
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/TosunDebug/import-preflight.git
+git clone --depth 1 --branch v0.1.1 https://github.com/TosunDebug/import-preflight.git
 cd import-preflight
 npm ci --ignore-scripts
 npm pack
 cd ../your-project
-npm install ../import-preflight/tosundebug-import-preflight-0.1.0.tgz
+npm install ../import-preflight/tosundebug-import-preflight-0.1.1.tgz
 ```
 
 `npm install github:TosunDebug/import-preflight` kullanmayın: komut başarıyla biter ama derlenmiş `dist/` kurmaz.
@@ -54,6 +54,8 @@ npm install ../import-preflight/tosundebug-import-preflight-0.1.0.tgz
 Node ESM ve CommonJS desteklenir. Tarayıcı için paketlenmiş ESM giriş noktası `@tosundebug/import-preflight/browser` adresindedir. İki doğrudan runtime bağımlılığı MIT lisanslıdır; gömülü Buffer polyfill içinde MIT ve BSD bildirimleri bulunur. Tam metinler NOTICE dosyasında korunur.
 
 ## Hızlı başlangıç
+
+Örneği `preflight.mjs` adıyla kaydedin ve `node preflight.mjs` komutunu çalıştırın.
 
 ```js
 import { validateCsv } from "@tosundebug/import-preflight";
