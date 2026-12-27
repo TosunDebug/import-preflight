@@ -20,5 +20,9 @@ for (const name of await readdir("dist/types")) {
   const text = await readFile(path.join("dist/types", name), "utf8");
   await writeFile(path.join("dist/types-cjs", name.replace(/\.d\.ts$/, ".d.cts")), text.replaceAll(/(from\s+["']\.\/[^"']+)\.js(["'])/g, "$1.cjs$2"));
 }
-await build({ ...shared, entryPoints: ["src/cli.ts"], outfile: "dist/cli.js", format: "esm", platform: "node", external: ["./index.js"] });
+const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+await build({
+  ...shared, entryPoints: ["src/cli.ts"], outfile: "dist/cli.js", format: "esm", platform: "node",
+  external: ["./index.js"], define: { PACKAGE_VERSION: JSON.stringify(version) },
+});
 console.log("Built Node ESM/CJS, browser ESM and declarations.");

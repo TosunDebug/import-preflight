@@ -1,4 +1,4 @@
-# Scope and boundaries — 0.1.0
+# Scope and boundaries — 0.1.1
 
 This release validates UTF-8 CSV under an explicit configuration. It does not write data to an application.
 

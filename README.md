@@ -1,8 +1,8 @@
 # Import Preflight
 
-[![CI](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/import-preflight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![npm](https://img.shields.io/npm/v/%40tosundebug%2Fimport-preflight)](https://www.npmjs.com/package/@tosundebug/import-preflight)
 
-See every bad cell and every duplicated key in a CSV file before your import writes anything. After [installing](#install):
+Find invalid CSV values and duplicate keys before writing imported data. After [installing](#install), run the included example.
 
 ```text
 # invalid.csv (amount "invalid", id 0007 twice)
@@ -30,23 +30,23 @@ It uses [CSV Parse](https://csv.js.org/parse/) and [CSV Stringify](https://csv.j
 
 ## Install
 
-Run this in your project with Node.js 22 or later. It downloads the built package from GitHub. The package is not on the npm registry yet.
+In your project, run the following with Node.js 22 or later.
 
 ```sh
-npm install --save-dev https://github.com/TosunDebug/import-preflight/releases/download/v0.1.0/tosundebug-import-preflight-0.1.0.tgz
+npm install @tosundebug/import-preflight
 ```
 
-SHA-256 `c61e8b3ecd20a11dade52d7d8c9d22bd75b061e9707802a130e2ef0ed9ff99d4`
+Use `--save-dev` if you only need the CLI for local development or CI. See [npm](https://www.npmjs.com/package/@tosundebug/import-preflight) for published versions and [GitHub releases](https://github.com/TosunDebug/import-preflight/releases) for release archives.
 
 ### Alternative build from source
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/TosunDebug/import-preflight.git
+git clone --depth 1 --branch v0.1.1 https://github.com/TosunDebug/import-preflight.git
 cd import-preflight
 npm ci --ignore-scripts
 npm pack
 cd ../your-project
-npm install ../import-preflight/tosundebug-import-preflight-0.1.0.tgz
+npm install ../import-preflight/tosundebug-import-preflight-0.1.1.tgz
 ```
 
 Do not use `npm install github:TosunDebug/import-preflight`: it exits successfully but installs no built `dist/`.
@@ -54,6 +54,8 @@ Do not use `npm install github:TosunDebug/import-preflight`: it exits successful
 Node ESM and CommonJS are supported. A bundled ESM browser entry is available as `@tosundebug/import-preflight/browser`. The two direct runtime dependencies use MIT; the bundled Buffer polyfill includes MIT and BSD notices, all retained in NOTICE.
 
 ## Quickstart
+
+Save this example as `preflight.mjs` and run `node preflight.mjs`.
 
 ```js
 import { validateCsv } from "@tosundebug/import-preflight";
@@ -116,8 +118,6 @@ The first command exits 0. The invalid example exits 1 and identifies all member
 - Source `row` is the logical CSV record, including header 1. `line`/`lineEnd` are physical lines. `column` is the field ordinal, not a character offset.
 - Syntax, header, encoding, budget and cancellation failures return `complete: false` and zero accepted rows. This is **no partial acceptance**, not a claim that the source contained zero rows.
 - Reports are deterministic. There is no automatic logging or telemetry. API results contain normalized data; the caller controls their storage and disclosure.
-
-Complete duplicate groups appear in `duplicates`; the first issue per group also carries `relatedRows`. Other members retain their own error without repeating the full group, keeping report size linear in group membership.
 
 Complete duplicate groups appear in `duplicates`; the first issue per group also carries `relatedRows`. Other members retain their own error without repeating the full group, keeping report size linear in group membership.
 

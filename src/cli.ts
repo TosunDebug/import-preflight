@@ -3,8 +3,10 @@ import { open } from "node:fs/promises";
 import { ImportConfigError, issuesToCsv, reportToJson, validateCsv } from "./index.js";
 import type { ImportConfig } from "./index.js";
 
+declare const PACKAGE_VERSION: string;
+
 const help = [
-  "Import Preflight 0.1.0",
+  `Import Preflight ${PACKAGE_VERSION}`,
   "Usage: import-preflight --input file.csv --config schema.json [--format json|csv] [--include-values]",
   "",
   "Validate local UTF-8 CSV without importing or modifying it.",
@@ -89,7 +91,7 @@ async function main(): Promise<number> {
     return 0;
   }
   if (argv.length === 1 && argv[0] === "--version") {
-    process.stdout.write("0.1.0\n");
+    process.stdout.write(`${PACKAGE_VERSION}\n`);
     return 0;
   }
   const args = argumentsFrom(argv);
