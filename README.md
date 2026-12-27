@@ -30,9 +30,15 @@ It uses [CSV Parse](https://csv.js.org/parse/) and [CSV Stringify](https://csv.j
 
 ## Install
 
-Node.js 22 or newer:
+Run this in your project with Node.js 22 or later. It downloads the built package from GitHub. The package is not on the npm registry yet.
 
-The package is not on the npm registry yet. With Git, build the archive from the tagged source and install it into your project (an existing directory next to the clone):
+```sh
+npm install --save-dev https://github.com/TosunDebug/import-preflight/releases/download/v0.1.0/tosundebug-import-preflight-0.1.0.tgz
+```
+
+SHA-256 `c61e8b3ecd20a11dade52d7d8c9d22bd75b061e9707802a130e2ef0ed9ff99d4`
+
+### Alternative build from source
 
 ```sh
 git clone --depth 1 --branch v0.1.0 https://github.com/TosunDebug/import-preflight.git

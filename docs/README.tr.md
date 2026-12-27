@@ -30,9 +30,15 @@ CSV parser dosyayı ayrıştırır; genel doğrulayıcı değerleri kontrol eder
 
 ## Kurulum
 
-Node.js 22 veya üzeri:
+Node.js 22 veya üstüyle proje dizininizde çalıştırın. Komut, derlenmiş paketi GitHub’dan indirir. Paket henüz npm kayıt dizininde yok.
 
-Paket henüz npm registry'de yok. Git ile arşivi etiketli kaynaktan üretip projenize (klonun yanındaki mevcut bir dizin) kurun:
+```sh
+npm install --save-dev https://github.com/TosunDebug/import-preflight/releases/download/v0.1.0/tosundebug-import-preflight-0.1.0.tgz
+```
+
+SHA-256 `c61e8b3ecd20a11dade52d7d8c9d22bd75b061e9707802a130e2ef0ed9ff99d4`
+
+### Kaynaktan derleme seçeneği
 
 ```sh
 git clone --depth 1 --branch v0.1.0 https://github.com/TosunDebug/import-preflight.git
