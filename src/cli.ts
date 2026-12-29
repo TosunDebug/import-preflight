@@ -7,11 +7,12 @@ declare const PACKAGE_VERSION: string;
 
 const help = [
   `Import Preflight ${PACKAGE_VERSION}`,
-  "Usage: import-preflight --input file.csv|- --config schema.json [--format json|csv] [--include-values]",
+  "Usage: import-preflight --input file.csv|- --config schema.json [--format json|csv] [--include-values|--summary]",
   "",
   "Validate local UTF-8 CSV without importing or modifying it.",
   "Use --input - to read CSV from standard input.",
   "Default JSON omits cell values. --include-values explicitly includes normalized values.",
+  "--summary emits only totals and issue-code counts, without row metadata or values.",
   "CSV output contains escaped issue metadata only.",
   "Exit: 0 valid, 1 invalid data, 2 usage/config/IO, 130 cancellation.",
   "",
@@ -28,14 +29,19 @@ interface Arguments {
   config: string;
   format: "json" | "csv";
   includeValues: boolean;
+  summary: boolean;
 }
 
 function argumentsFrom(argv: string[]): Arguments {
   const values = new Map<string, string>();
   let includeValues = false;
+  let summary = false;
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i];
-    if (key === "--include-values") {
+    if (key === "--summary") {
+      if (summary) throw new CliError("USAGE");
+      summary = true;
+    } else if (key === "--include-values") {
       if (includeValues) throw new CliError("USAGE");
       includeValues = true;
     } else if (key === "--input" || key === "--config" || key === "--format") {
@@ -49,10 +55,11 @@ function argumentsFrom(argv: string[]): Arguments {
   const input = values.get("--input");
   const config = values.get("--config");
   const format = values.get("--format") ?? "json";
-  if (!input || !config || (format !== "json" && format !== "csv") || (includeValues && format === "csv")) {
+  if (!input || !config || (format !== "json" && format !== "csv") || (includeValues && format === "csv") ||
+      (summary && (includeValues || format !== "json"))) {
     throw new CliError("USAGE");
   }
-  return { input, config, format, includeValues };
+  return { input, config, format, includeValues, summary };
 }
 
 async function readBounded(file: string, maxBytes: number, kind: "INPUT" | "CONFIG"): Promise<Uint8Array> {
@@ -135,7 +142,14 @@ async function main(): Promise<number> {
     const input = args.input === "-" ? await readStdinBounded(10 * 1024 * 1024, controller.signal)
       : await readBounded(args.input, 10 * 1024 * 1024, "INPUT");
     const report = await validateCsv(input, config, { signal: controller.signal });
-    process.stdout.write(args.format === "csv" ? issuesToCsv(report) : reportToJson(report, { includeValues: args.includeValues }));
+    if (args.summary) {
+      const issueCounts: Record<string, number> = Object.create(null) as Record<string, number>;
+      for (const issue of report.issues) issueCounts[issue.code] = (issueCounts[issue.code] ?? 0) + 1;
+      process.stdout.write(JSON.stringify({ version: report.version, status: report.status, complete: report.complete,
+        summary: report.summary, issueCounts }, null, 2) + "\n");
+    } else {
+      process.stdout.write(args.format === "csv" ? issuesToCsv(report) : reportToJson(report, { includeValues: args.includeValues }));
+    }
     return report.status === "valid" ? 0 : report.status === "aborted" ? 130 : 1;
   } finally {
     process.removeListener("SIGINT", interrupt);

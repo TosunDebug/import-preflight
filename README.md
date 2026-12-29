@@ -41,12 +41,12 @@ Use `--save-dev` if you only need the CLI for local development or CI. See [npm]
 ### Alternative build from source
 
 ```sh
-git clone --depth 1 --branch v0.2.0 https://github.com/TosunDebug/import-preflight.git
+git clone --depth 1 --branch v0.3.0 https://github.com/TosunDebug/import-preflight.git
 cd import-preflight
 npm ci --ignore-scripts
 npm pack
 cd ../your-project
-npm install ../import-preflight/tosundebug-import-preflight-0.2.0.tgz
+npm install ../import-preflight/tosundebug-import-preflight-0.3.0.tgz
 ```
 
 Do not use `npm install github:TosunDebug/import-preflight`: it exits successfully but installs no built `dist/`.
@@ -154,3 +154,11 @@ CI is configured for Node 22/24/26 on Windows and Linux plus Chromium. A configu
 Measured synthetic examples and reproduction: [PERFORMANCE.md](docs/PERFORMANCE.md).
 
 MIT. No private application source or real customer fixtures are included.
+
+### Compact CI summary
+
+Use `--summary` with JSON output for status, completeness, row totals and counts by issue code. Rows, field names, values and duplicate groups are omitted. It cannot be combined with `--include-values` or CSV output. The full input is still parsed and validated.
+
+```sh
+npx --no-install import-preflight --input input.csv --config schema.json --summary
+```
