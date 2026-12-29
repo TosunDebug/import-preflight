@@ -1,6 +1,6 @@
 {
   "name": "@tosundebug/import-preflight",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Explicit CSV preflight: exact decimals, declared date formats, complete duplicate groups and private diagnostics.",
   "type": "module",
   "license": "MIT",

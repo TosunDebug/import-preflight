@@ -88,6 +88,6 @@ Returns a CSV issue table with fixed columns `severity,code,row,line,lineEnd,col
 
 ## CLI contract
 
-See the [README](../README.md) for commands. It requires explicit input/config paths and regular files. Config JSON is capped at 256 KiB; input reading is capped at 10 MiB before applying the configured library budget. Both files are opened for reading only.
+See the [README](../README.md) for commands. It requires an explicit config path and either an input path or `--input -` for standard input. File inputs must be regular files. Config JSON is capped at 256 KiB; input reading is capped at 10 MiB before applying the configured library budget. Files are opened for reading only.
 
-Exit codes: 0 valid; 1 invalid data; 2 usage, configuration or I/O; 130 cancellation. JSON/CSV go to stdout; fixed CLI diagnostics go to stderr. CLI diagnostics include `USAGE`, `INPUT_READ_FAILED`, `CONFIG_READ_FAILED`, `INPUT_LIMIT`, `CONFIG_LIMIT`, `CONFIG_PARSE_FAILED`, `INVALID_CONFIG` and `INTERNAL_ERROR`. Raw exceptions and filesystem paths are not printed.
+Exit codes: 0 valid; 1 invalid data; 2 usage, configuration or I/O; 130 cancellation. JSON/CSV go to stdout; fixed CLI diagnostics go to stderr. CLI diagnostics include `USAGE`, `INPUT_READ_FAILED`, `CONFIG_READ_FAILED`, `INPUT_LIMIT`, `CONFIG_LIMIT`, `CONFIG_PARSE_FAILED`, `INVALID_CONFIG`, `ABORTED` and `INTERNAL_ERROR`. Raw exceptions and filesystem paths are not printed.
