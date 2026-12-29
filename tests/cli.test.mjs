@@ -26,6 +26,28 @@ async function fixture(fn) {
   }
 }
 
+test("summary mode reports counts without rows, headers, duplicates or private values", async () => {
+  await fixture(async ({ input, invoke }) => {
+    await writeFile(input, "id,qty\nPRIVATE_DUP,1\nPRIVATE_DUP,bad\n");
+    const result = invoke(["--summary"]);
+    assert.equal(result.status, 1, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.status, "invalid");
+    assert.equal(report.complete, true);
+    assert.equal(report.summary.rows, 2);
+    assert.equal(report.issueCounts.INVALID_INTEGER, 1);
+    assert.equal(report.issueCounts.DUPLICATE_KEY, 2);
+    assert.equal("rows" in report, false);
+    assert.equal("headers" in report, false);
+    assert.equal("issues" in report, false);
+    assert.equal("duplicates" in report, false);
+    assert.ok(!result.stdout.includes("PRIVATE_DUP"));
+    for (const args of [["--summary","--format","csv"],["--summary","--include-values"],["--summary","--summary"]]) {
+      assert.equal(invoke(args).stderr, "import-preflight: USAGE\n");
+    }
+  });
+});
+
 test("A11 valid CLI uses Unicode/space paths, omits values and never changes source", async () => {
   await fixture(async ({ input, invoke }) => {
     const before = createHash("sha256").update(await readFile(input)).digest("hex");

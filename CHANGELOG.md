@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+### English
+
+- Add optional JSON `--summary` with row totals and issue-code counts, omitting row metadata and values.
+
+### Türkçe
+
+- Satır metadata ve değerlerini yazmadan satır toplamları ile hata kodu sayılarını veren isteğe bağlı JSON `--summary` eklendi.
+
 ## 0.2.0
 
 - Accept `--input -` to validate bounded UTF-8 CSV from standard input, retaining privacy defaults.

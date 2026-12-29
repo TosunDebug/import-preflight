@@ -41,12 +41,12 @@ CLI’yi yalnız yerel geliştirmede veya CI’da kullanacaksanız `--save-dev` 
 ### Kaynaktan derleme seçeneği
 
 ```sh
-git clone --depth 1 --branch v0.2.0 https://github.com/TosunDebug/import-preflight.git
+git clone --depth 1 --branch v0.3.0 https://github.com/TosunDebug/import-preflight.git
 cd import-preflight
 npm ci --ignore-scripts
 npm pack
 cd ../your-project
-npm install ../import-preflight/tosundebug-import-preflight-0.2.0.tgz
+npm install ../import-preflight/tosundebug-import-preflight-0.3.0.tgz
 ```
 
 `npm install github:TosunDebug/import-preflight` kullanmayın: komut başarıyla biter ama derlenmiş `dist/` kurmaz.
@@ -155,4 +155,12 @@ MIT. Özel uygulama kaynağı veya gerçek müşteri fixture'ı içermez.
 
 ```sh
 cat input.csv | npx --no-install import-preflight --input - --config schema.json
+```
+
+### Kısa CI özeti
+
+JSON çıktısında `--summary` durum, tamamlanma, satır toplamları ve hata kodu sayılarını verir. Satırlar, alan adları, değerler ve tekrar grupları yazılmaz. `--include-values` veya CSV çıktısıyla birlikte kullanılamaz. Girdinin tamamı yine ayrıştırılır ve doğrulanır.
+
+```sh
+npx --no-install import-preflight --input input.csv --config schema.json --summary
 ```
