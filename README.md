@@ -41,12 +41,12 @@ Use `--save-dev` if you only need the CLI for local development or CI. See [npm]
 ### Alternative build from source
 
 ```sh
-git clone --depth 1 --branch v0.1.1 https://github.com/TosunDebug/import-preflight.git
+git clone --depth 1 --branch v0.2.0 https://github.com/TosunDebug/import-preflight.git
 cd import-preflight
 npm ci --ignore-scripts
 npm pack
 cd ../your-project
-npm install ../import-preflight/tosundebug-import-preflight-0.1.1.tgz
+npm install ../import-preflight/tosundebug-import-preflight-0.2.0.tgz
 ```
 
 Do not use `npm install github:TosunDebug/import-preflight`: it exits successfully but installs no built `dist/`.
@@ -85,6 +85,12 @@ Integers and decimals are **strings**, including very large values. Formatting z
 For a whole-file import, require `report.complete === true && report.status === "valid"` before passing data to your own handler. A complete invalid report can contain individually accepted rows; this library never decides to import them.
 
 ## CLI
+
+Use `--input -` to read UTF-8 CSV from standard input. The same 10 MiB input limit applies and values remain omitted unless `--include-values` is set.
+
+```sh
+cat input.csv | npx --no-install import-preflight --input - --config schema.json
+```
 
 With the package installed:
 

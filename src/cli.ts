@@ -7,9 +7,10 @@ declare const PACKAGE_VERSION: string;
 
 const help = [
   `Import Preflight ${PACKAGE_VERSION}`,
-  "Usage: import-preflight --input file.csv --config schema.json [--format json|csv] [--include-values]",
+  "Usage: import-preflight --input file.csv|- --config schema.json [--format json|csv] [--include-values]",
   "",
   "Validate local UTF-8 CSV without importing or modifying it.",
+  "Use --input - to read CSV from standard input.",
   "Default JSON omits cell values. --include-values explicitly includes normalized values.",
   "CSV output contains escaped issue metadata only.",
   "Exit: 0 valid, 1 invalid data, 2 usage/config/IO, 130 cancellation.",
@@ -84,6 +85,31 @@ async function readBounded(file: string, maxBytes: number, kind: "INPUT" | "CONF
   }
 }
 
+async function readStdinBounded(maxBytes: number, signal: AbortSignal): Promise<Uint8Array> {
+  const chunks: Buffer[] = [];
+  let total = 0;
+  const interrupt = (): void => { process.stdin.destroy(); };
+  signal.addEventListener("abort", interrupt, { once: true });
+  try {
+    if (signal.aborted) throw new CliError("ABORTED", 130);
+    for await (const chunk of process.stdin) {
+      const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk as Uint8Array);
+      total += bytes.length;
+      if (total > maxBytes) throw new CliError("INPUT_LIMIT", 1);
+      chunks.push(bytes);
+      if (signal.aborted) throw new CliError("ABORTED", 130);
+    }
+    if (signal.aborted) throw new CliError("ABORTED", 130);
+    return Buffer.concat(chunks, total);
+  } catch (error) {
+    if (signal.aborted) throw new CliError("ABORTED", 130);
+    if (error instanceof CliError) throw error;
+    throw new CliError("INPUT_READ_FAILED");
+  } finally {
+    signal.removeEventListener("abort", interrupt);
+  }
+}
+
 async function main(): Promise<number> {
   const argv = process.argv.slice(2);
   if (argv.length === 1 && (argv[0] === "--help" || argv[0] === "-h")) {
@@ -106,7 +132,8 @@ async function main(): Promise<number> {
     } catch {
       throw new CliError("CONFIG_PARSE_FAILED");
     }
-    const input = await readBounded(args.input, 10 * 1024 * 1024, "INPUT");
+    const input = args.input === "-" ? await readStdinBounded(10 * 1024 * 1024, controller.signal)
+      : await readBounded(args.input, 10 * 1024 * 1024, "INPUT");
     const report = await validateCsv(input, config, { signal: controller.signal });
     process.stdout.write(args.format === "csv" ? issuesToCsv(report) : reportToJson(report, { includeValues: args.includeValues }));
     return report.status === "valid" ? 0 : report.status === "aborted" ? 130 : 1;

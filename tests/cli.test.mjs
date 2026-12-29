@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -41,6 +41,37 @@ test("A11 valid CLI uses Unicode/space paths, omits values and never changes sou
     const optedIn = invoke(["--include-values"]);
     assert.equal(optedIn.status, 0);
     assert.equal(JSON.parse(optedIn.stdout).rows[0].values.id, "SYNTHETIC_PRIVATE_CELL");
+  });
+});
+
+test("piped input is bounded and preserves private default output", async () => {
+  await fixture(async ({ config }) => {
+    const run = (input, extra = []) => spawnSync(process.execPath, [cli, "--input", "-", "--config", config, ...extra], { input, encoding: "utf8", timeout: 15_000, maxBuffer: 12 * 1024 * 1024 });
+    const valid = run("id,qty\nPRIVATE_PIPE_VALUE,7\n");
+    assert.equal(valid.status, 0, valid.stderr);
+    assert.equal(JSON.parse(valid.stdout).status, "valid");
+    assert.ok(!valid.stdout.includes("PRIVATE_PIPE_VALUE"));
+    assert.equal(JSON.parse(run("id,qty\nPRIVATE_PIPE_VALUE,7\n", ["--include-values"]).stdout).rows[0].values.id, "PRIVATE_PIPE_VALUE");
+    assert.equal(JSON.parse(run("id,qty\nx,broken\n").stdout).issues[0].code, "INVALID_INTEGER");
+    const oversized = run("x".repeat(10 * 1024 * 1024 + 1));
+    assert.equal(oversized.status, 1);
+    assert.equal(oversized.stderr, "import-preflight: INPUT_LIMIT\n");
+  });
+});
+
+test("cancellation while stdin remains open exits promptly", async () => {
+  await fixture(async ({ root, config }) => {
+    const preload = path.join(root, "stdin-signal.mjs");
+    await writeFile(preload, "const added = (event) => { if (event === 'SIGINT') { process.removeListener('newListener', added); setTimeout(() => process.emit('SIGINT'), 100); } }; process.on('newListener', added);\n");
+    const child = spawn(process.execPath, ["--import", pathToFileURL(preload).href, cli, "--input", "-", "--config", config], { stdio: ["pipe", "pipe", "pipe"] });
+    let stderr = "";
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => { stderr += chunk; });
+    const timer = setTimeout(() => child.kill(), 5000);
+    const code = await new Promise((resolve, reject) => { child.once("error", reject); child.once("close", resolve); });
+    clearTimeout(timer);
+    assert.equal(code, 130, stderr);
+    assert.equal(stderr, "import-preflight: ABORTED\n");
   });
 });
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Accept `--input -` to validate bounded UTF-8 CSV from standard input, retaining privacy defaults.
+- `--input -` ile standart girdiden sınırlı UTF-8 CSV doğrulanır. Varsayılan gizlilik davranışı korunur.
+
 ## 0.1.1
 
 - Document npm installation and a runnable quickstart in English and Turkish.
