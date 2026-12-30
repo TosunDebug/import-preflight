@@ -164,3 +164,7 @@ JSON çıktısında `--summary` durum, tamamlanma, satır toplamları ve hata ko
 ```sh
 npx --no-install import-preflight --input input.csv --config schema.json --summary
 ```
+
+## Ücretli tamamlayıcı
+
+[CSV Studio](https://tools.webboss.com.tr/tr/tools/csv-studio) bu projeden ayrı, ücretli bir üründür. Tedarikçi fiyat listesini yalnız değişenleri içeren yükleme dosyasına çevir. Satış henüz açılmadı. Bu depo ücretsiz ve MIT lisanslı kalır.
