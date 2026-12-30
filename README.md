@@ -162,3 +162,7 @@ Use `--summary` with JSON output for status, completeness, row totals and counts
 ```sh
 npx --no-install import-preflight --input input.csv --config schema.json --summary
 ```
+
+## Paid companion
+
+[CSV Studio](https://tools.webboss.com.tr/tools/csv-studio) is a separate paid product. Turn a supplier price list into an import file that holds only what changed. Sales are not open yet. This repository stays free under the MIT license.
